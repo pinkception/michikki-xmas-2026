@@ -247,6 +247,18 @@ window.CONTENT = {
         "And if I had to go back to the first few dates we had I'd do it sooner :*, if I had an option to relive my reality, I'd choose you all over again.",
         "I love you with all my heart, bby!",
       ],
+      // Button at the end of the note that reveals the real gift.
+      surprise: {
+        button: "Here's your real gift",
+        ticket: {
+          kicker: "Boarding pass",
+          title: "Flight to Hawaii",
+          rows: [
+            { label: "Depart", value: "January 22, 2027" },
+            { label: "Return", value: "January 27, 2027" },
+          ],
+        },
+      },
     },
     signature: "Your baby girl, Nikki",
     photo: photo("finale-family", "A group selfie in a colorful, brightly lit lobby: a smiling man in a navy shirt, a woman in black, and a young woman in a floral dress, with Nikita in front."),

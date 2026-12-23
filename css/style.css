@@ -322,7 +322,7 @@ main, .cover { position: relative; z-index: 1; }
 .finale__replay:hover { color: var(--text); }
 
 /* ---------- Present + coupon ---------- */
-.gift { width: 100%; margin-top: 3.5rem; display: flex; flex-direction: column; align-items: center; }
+.gift { width: 100%; margin-top: 6rem; display: flex; flex-direction: column; align-items: center; }
 .gift__box {
   position: relative; width: 9rem; height: 8.5rem; padding: 0; border: 0; background: none;
   cursor: pointer; -webkit-tap-highlight-color: transparent;
@@ -354,32 +354,42 @@ main, .cover { position: relative; z-index: 1; }
     radial-gradient(ellipse 1rem .8rem at 73% 55%, var(--loop));
 }
 .gift.is-open .gift__box { animation: none; }
-.gift.is-open .gift__lid { transform: translate(-1.4rem, -3.2rem) rotate(-26deg); }
+.gift.is-open .gift__lid { transform: translate(-1.2rem, -2.2rem) rotate(-14deg); }
 .gift__hint { margin: 1.2rem 0 0; font-size: 1.1rem; font-style: italic; color: var(--muted); }
 .gift.is-open .gift__hint { display: none; }
 
-/* Hidden coupons use visibility so screen readers skip them until unwrapped. */
-.gift__coupon {
+/* Hidden tickets use visibility so screen readers skip them until unwrapped. */
+.unfold {
   width: 100%; max-width: 22rem; max-height: 0; margin-top: 0; overflow: hidden;
   opacity: 0; visibility: hidden; transform: translateY(-1rem) scale(.96);
   transition: max-height .8s var(--ease), margin .6s, opacity .6s, transform .6s var(--ease), visibility 0s .8s;
 }
-.gift.is-open .gift__coupon {
+.is-open > .unfold {
   max-height: 30rem; margin-top: 2rem; opacity: 1; visibility: visible; transform: none;
   transition-delay: .3s, .3s, .3s, .3s, 0s;
 }
-.gift__ticket {
+.ticket {
   padding: 1.5rem 1.25rem; border-radius: 10px; text-align: center;
   background: var(--frame); color: #3b1d2a;
   outline: 2px dashed #c2303f; outline-offset: -.6rem;
 }
-.gift__ticket p { margin: 0; }
-.gift__kicker { font-family: var(--hand); font-size: 1.9rem; color: #c2303f; }
-.gift__ticket .gift__title { font-size: 2rem; font-style: italic; font-weight: 600; margin-bottom: .8rem; }
-.gift__rows { margin: 0; }
-.gift__rows div { padding: .5rem 0; border-top: 1px solid rgba(59, 29, 42, .18); }
-.gift__rows dt { font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; color: #6a4654; }
-.gift__rows dd { margin: 0; font-size: 1.3rem; font-weight: 600; }
+.ticket p { margin: 0; text-align: center; }
+.ticket__kicker { font-family: var(--hand); font-size: 1.9rem; color: #c2303f; }
+.ticket .ticket__title { font-size: 2rem; font-style: italic; font-weight: 600; margin-bottom: .8rem; }
+.ticket__rows { margin: 0; }
+.ticket__rows div { padding: .5rem 0; border-top: 1px solid rgba(59, 29, 42, .18); }
+.ticket__rows dt { font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; color: #6a4654; }
+.ticket__rows dd { margin: 0; font-size: 1.3rem; font-weight: 600; }
+
+/* "Here's your real gift" button at the end of the note. */
+.surprise { display: flex; flex-direction: column; align-items: center; margin-top: 2.5rem; }
+.surprise__button {
+  font: inherit; font-size: 1.2rem; font-weight: 600; cursor: pointer;
+  min-height: 48px; padding: .75rem 1.8rem; border: 0; border-radius: 999px;
+  color: #3b1d2a; background: var(--date); box-shadow: 0 6px 18px var(--shadow);
+}
+.surprise__button:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+.surprise__button[aria-expanded="true"] { opacity: .75; }
 @keyframes gift-wiggle {
   0%, 80%, 100% { transform: rotate(0); }
   84% { transform: rotate(-4deg); }
@@ -406,6 +416,6 @@ main, .cover { position: relative; z-index: 1; }
   .floaties { display: none; }
   .heart, .bulb { animation: none !important; }
   .gift__box { animation: none; }
-  .gift__lid, .gift__coupon { transition: none; }
+  .gift__lid, .unfold { transition: none; }
   .cover, .sky, body { transition: none; }
 }

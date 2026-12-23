@@ -7,6 +7,7 @@ window.Music = (() => {
   const button = document.querySelector("#mute");
 
   let started = false;
+  let broken = false; // the file failed to load: stay silent, keep the button hidden
   let userMuted = false;
   let videosPlaying = 0;
   let fadeTimer;
@@ -46,14 +47,14 @@ window.Music = (() => {
     audio.src = src;
     audio.volume = 0;
     // Missing/broken file: quietly go silent instead of showing a dead button.
-    audio.addEventListener("error", () => { button.hidden = true; started = false; });
+    audio.addEventListener("error", () => { broken = true; button.hidden = true; started = false; });
     button.addEventListener("click", () => { userMuted = !userMuted; renderButton(); sync(); });
     renderButton();
   }
 
   /** Must be called from inside a user gesture (the "Tap to open" click). */
   function start() {
-    if (!audio.src) return;
+    if (!audio.src || broken) return;
     started = true;
     button.hidden = false;
     sync();

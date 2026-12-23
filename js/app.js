@@ -147,39 +147,55 @@
     $("#timeline").append(...sections);
   }
 
+  /** Paper ticket: kicker, title, and label/value rows. Used by the coupon and the flight. */
+  const ticket = ({ kicker, title, rows }) =>
+    h("div", { class: "ticket" },
+      h("p", { class: "ticket__kicker", text: kicker }),
+      h("p", { class: "ticket__title", text: title }),
+      h("dl", { class: "ticket__rows" },
+        ...rows.map(({ label, value }) => h("div", {}, h("dt", { text: label }), h("dd", { text: value }))),
+      ),
+    );
+
+  /** Wire a button to its wrapper: toggles .is-open and keeps aria-expanded honest. */
+  const toggleOnClick = (button, root) =>
+    button.addEventListener("click", () =>
+      button.setAttribute("aria-expanded", String(root.classList.toggle("is-open"))));
+
+  /** Hidden until its parent is .is-open (visibility, so screen readers skip it too). */
+  const unfold = (id, content) => h("div", { class: "unfold", id }, content);
+
+  /** "Here's your real gift": a button that reveals a boarding pass. */
+  function surprise({ button: label, ticket: pass }) {
+    const id = "surprise-ticket";
+    const button = h("button", {
+      class: "surprise__button", type: "button", text: label, "aria-expanded": "false", "aria-controls": id,
+    });
+    const root = h("div", { class: "surprise" }, button, unfold(id, ticket(pass)));
+    toggleOnClick(button, root);
+    return root;
+  }
+
   /** A native tap-to-open note: <details> gives us keyboard + screen-reader support for free. */
-  const note = ({ label, paragraphs }) =>
+  const note = ({ label, paragraphs, surprise: extra }) =>
     h("details", { class: "finale__note" },
       h("summary", { text: label }),
       ...paragraphs.map((text) => h("p", { text })),
+      extra && surprise(extra),
     );
 
-  /** A tap-to-unwrap present with a coupon inside. The button carries aria-expanded for screen readers. */
+  /** A tap-to-unwrap present with a coupon inside. */
   function gift({ hint, coupon }) {
-    const couponId = "gift-coupon";
+    const id = "gift-coupon";
     const box = h("button", {
       class: "gift__box", type: "button", "aria-label": "Unwrap your present",
-      "aria-expanded": "false", "aria-controls": couponId,
+      "aria-expanded": "false", "aria-controls": id,
     },
       h("span", { class: "gift__lid", "aria-hidden": "true" }),
       h("span", { class: "gift__body", "aria-hidden": "true" }),
     );
-    const ticket = h("div", { class: "gift__ticket" },
-      h("p", { class: "gift__kicker", text: coupon.kicker }),
-      h("p", { class: "gift__title", text: coupon.title }),
-      h("dl", { class: "gift__rows" },
-        ...coupon.rows.map(({ label, value }) =>
-          h("div", {}, h("dt", { text: label }), h("dd", { text: value }))),
-      ),
-    );
-    const root = h("div", { class: "gift" },
-      box,
-      h("p", { class: "gift__hint", text: hint }),
-      h("div", { class: "gift__coupon", id: couponId }, ticket),
-    );
-    box.addEventListener("click", () => {
-      box.setAttribute("aria-expanded", String(root.classList.toggle("is-open")));
-    });
+    const root = h("div", { class: "gift" }, box, h("p", { class: "gift__hint", text: hint }), unfold(id, ticket(coupon)));
+    toggleOnClick(box, root);
     return root;
   }
 
